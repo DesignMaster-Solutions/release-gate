@@ -1,0 +1,6 @@
+This is Release Gate, a Forge app for Jira, running live on our demo site. Version 1.0 of the Storefront project has four work items: two done, one open bug, and one open task with no owner.
+From Ask Rovo, I open the agent selector, search for Release Gate, and select it. Then I ask if version 1.0 can go live.
+The agent calls the check release action. The action reads the version and its issues from Jira and runs fixed rules. The model counts nothing.
+The verdict is NO-GO. Three checks fail, each with issue keys as evidence: open bug SHOP-3, the unowned task SHOP-4, and a release date that passed with work still open. Then the smallest action that turns each check green.
+Now every upcoming release. The second action runs the same rules on each version.
+Both versions are NO-GO, and version 1.1 is the first to fix. Release Gate reads Jira and never changes it. Same issue keys in, same verdict out.

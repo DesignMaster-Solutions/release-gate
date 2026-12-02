@@ -1,0 +1,8 @@
+Release Gate for Jira (Codegeist 2026) running live in Jira Cloud: screen recording of the Forge app on our demo site, no mockups.
+
+0:03 Version 1.0 of project SHOP: four work items, one open bug, one unowned task, release date November 12, 2026.
+0:20 Ask Rovo, select the Release Gate agent, ask if 1.0 can go live. The check-release action reads Jira and runs fixed rules.
+1:06 Verdict NO-GO with issue keys as evidence (SHOP-3, SHOP-4, overdue) and the smallest next step for each check.
+1:33 Every upcoming release: the check-all-releases action, 1.1 and 1.0 both NO-GO, 1.1 first.
+
+Marketplace: https://marketplace.atlassian.com/apps/2098465123/release-gate-for-jira

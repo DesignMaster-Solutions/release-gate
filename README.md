@@ -44,7 +44,7 @@ your project will return the same verdict.
 | Open work has owner | Failed: `SHOP-4`, Write release notes for 1.0 |
 | Not overdue | Failed: `SHOP-4`, `SHOP-3` |
 
-The older video below shows **GO WITH RISKS** for 1.0. The release date has since passed
+The earlier walkthrough video below shows **GO WITH RISKS** for 1.0. The release date has since passed
 while those two issues remain open, so the overdue rule now makes it **NO-GO**. A changing
 verdict is expected when dates or Jira data change; the video is a dated demonstration.
 
@@ -326,8 +326,14 @@ see the newer worked example above.
 
 ## Demo video
 
-https://youtu.be/gc8xQk8Q1Jc (2:23): Rovo answers GO WITH RISKS for version 1.0 and NO-GO for 1.1 on the demo site,
-with the real Jira data and the test run.
+[Release Gate running live in Jira, 2:24](https://youtu.be/5ldEYn52FKk), recorded December 2, 2026:
+screen recording of the installed Forge app on the demo site. Version 1.0 of project SHOP, then Ask Rovo with the
+Release Gate agent: NO-GO for 1.0 with SHOP-3, SHOP-4 and the overdue date as evidence, and both upcoming versions
+NO-GO with 1.1 first (file: `video/live/demo-live.mp4`; recording `video/live/raw.mp4`, narration
+`video/live/narration.txt`).
+
+Earlier walkthrough, [2:23](https://youtu.be/gc8xQk8Q1Jc): GO WITH RISKS for 1.0 before its release date passed,
+with the test run.
 
 ## For judges
 

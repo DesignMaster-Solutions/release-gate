@@ -1,0 +1,543 @@
+{
+ "source": "https://issues.apache.org/jira/rest/api/2",
+ "run_at": "2026-12-10T16:52:22.005Z",
+ "rows": [
+  {
+   "project": "KAFKA",
+   "version": "0.8.1.2",
+   "release_date": null,
+   "days_left": null,
+   "total": 8,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "KAFKA",
+   "version": "0.9.0.2",
+   "release_date": null,
+   "days_left": null,
+   "total": 10,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "KAFKA",
+   "version": "0.10.0.2",
+   "release_date": null,
+   "days_left": null,
+   "total": 15,
+   "open": 1,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "no_open_bugs",
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "SPARK",
+   "version": "connect-rust-0.1.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 2,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "SPARK",
+   "version": "5.0.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 403,
+   "open": 1,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "no_open_bugs",
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "SPARK",
+   "version": "4.4.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 1275,
+   "open": 2,
+   "verdict": "NO-GO",
+   "failed": [
+    "no_open_blockers",
+    "no_open_bugs",
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "FLINK",
+   "version": "1.7.3",
+   "release_date": null,
+   "days_left": null,
+   "total": 72,
+   "open": 5,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "no_open_bugs",
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "FLINK",
+   "version": "1.8.4",
+   "release_date": null,
+   "days_left": null,
+   "total": 19,
+   "open": 2,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "FLINK",
+   "version": "1.9.4",
+   "release_date": null,
+   "days_left": null,
+   "total": 25,
+   "open": 7,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "no_open_bugs",
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "HIVE",
+   "version": "3.2.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 376,
+   "open": 2,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "HIVE",
+   "version": "storage-2.9.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 3,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "HIVE",
+   "version": "3.1.4",
+   "release_date": null,
+   "days_left": null,
+   "total": 2,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "HBASE",
+   "version": "HBASE-14070",
+   "release_date": null,
+   "days_left": null,
+   "total": 12,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "HBASE",
+   "version": "HBASE-22466-1.5.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 0,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "HBASE",
+   "version": "1.5.HBASE-22466.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 1,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "CASSANDRA",
+   "version": "NA",
+   "release_date": null,
+   "days_left": null,
+   "total": 474,
+   "open": 15,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "no_open_bugs",
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "CASSANDRA",
+   "version": "cassandra-diff-0.2",
+   "release_date": null,
+   "days_left": null,
+   "total": 5,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "CASSANDRA",
+   "version": "2.1.23",
+   "release_date": null,
+   "days_left": null,
+   "total": 3,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "SOLR",
+   "version": "5.6",
+   "release_date": null,
+   "days_left": null,
+   "total": 53,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "SOLR",
+   "version": "6.0.2",
+   "release_date": null,
+   "days_left": null,
+   "total": 16,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "SOLR",
+   "version": "6.1.1",
+   "release_date": null,
+   "days_left": null,
+   "total": 4,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "LUCENE",
+   "version": "Positions Branch",
+   "release_date": null,
+   "days_left": null,
+   "total": 8,
+   "open": 2,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "LUCENE",
+   "version": "trunk",
+   "release_date": null,
+   "days_left": null,
+   "total": 26,
+   "open": 3,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "no_open_bugs",
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "LUCENE",
+   "version": "5.5.6",
+   "release_date": null,
+   "days_left": null,
+   "total": 3,
+   "open": 2,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "CAMEL",
+   "version": "4.25.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 670,
+   "open": 349,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "no_open_bugs",
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "CAMEL",
+   "version": "4.x",
+   "release_date": null,
+   "days_left": null,
+   "total": 237,
+   "open": 95,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "CAMEL",
+   "version": "Future",
+   "release_date": null,
+   "days_left": null,
+   "total": 507,
+   "open": 29,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "ARROW",
+   "version": "9.0.1",
+   "release_date": null,
+   "days_left": null,
+   "total": 6,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "ARROW",
+   "version": "10.0.2",
+   "release_date": null,
+   "days_left": null,
+   "total": 8,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "ARROW",
+   "version": "11.0.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 383,
+   "open": 109,
+   "verdict": "NO-GO",
+   "failed": [
+    "no_open_blockers",
+    "no_open_bugs",
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "IGNITE",
+   "version": "None",
+   "release_date": null,
+   "days_left": null,
+   "total": 27,
+   "open": 10,
+   "verdict": "NO-GO",
+   "failed": [
+    "no_open_blockers",
+    "no_open_bugs",
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "IGNITE",
+   "version": "nodejs-1.1.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 2,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "IGNITE",
+   "version": "php-1.0.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 0,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "NIFI",
+   "version": "nifi-nar-maven-plugin-2.5.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 0,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "NIFI",
+   "version": "2.14.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 53,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "NIFI",
+   "version": "nifi-api-2.18.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 0,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "ZOOKEEPER",
+   "version": "4.0.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 13,
+   "open": 9,
+   "verdict": "NO-GO",
+   "failed": [
+    "no_open_blockers",
+    "no_open_bugs",
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "ZOOKEEPER",
+   "version": "3.10.0",
+   "release_date": null,
+   "days_left": null,
+   "total": 207,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "ZOOKEEPER",
+   "version": "3.7.3",
+   "release_date": null,
+   "days_left": null,
+   "total": 4,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "HADOOP",
+   "version": "site",
+   "release_date": null,
+   "days_left": null,
+   "total": 41,
+   "open": 4,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "no_open_bugs",
+    "open_work_has_owner",
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "HADOOP",
+   "version": "hudson",
+   "release_date": null,
+   "days_left": null,
+   "total": 10,
+   "open": 0,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  },
+  {
+   "project": "HADOOP",
+   "version": "HADOOP-10388",
+   "release_date": null,
+   "days_left": null,
+   "total": 18,
+   "open": 1,
+   "verdict": "GO WITH RISKS",
+   "failed": [
+    "has_release_date"
+   ]
+  }
+ ]
+}

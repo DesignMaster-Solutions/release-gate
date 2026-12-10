@@ -28,6 +28,30 @@ with issues assigned through **Fix versions**. Installation requires an administ
 No terminal, API token, seed script, or Forge registration is needed to use the installed app.
 The development instructions further down are for people building the app.
 
+## Run on real public Jira data (December 10, 2026)
+
+Our demo site is ours. To see what the same rules say about work we did not create, we ran
+`releaseFacts`, the function the deployed `check-release` action uses, on the public Jira of the
+Apache Software Foundation: the next three unreleased versions of 14 projects (Kafka, Spark, Flink,
+Hive, HBase, Cassandra, Solr, Lucene, Camel, Arrow, Ignite, NiFi, ZooKeeper, Hadoop).
+Command: `node scripts/public-jira-sample.mjs > docs/public-sample.json` (read-only REST, no login).
+
+| Measured on December 10, 2026 | Value |
+|---|---|
+| Versions / issues read | **42 / 5,001** (648 still open) |
+| Verdicts | **4 NO-GO**, 38 GO WITH RISKS, 0 GO |
+| Failed checks | open work without owner in 17 versions, open bugs in 12, open Blocker/Critical in 4 |
+
+The clearest catch is **Spark 4.4.0**: 1,275 issues, 1,273 done, and the two still open are
+[SPARK-62332](https://issues.apache.org/jira/browse/SPARK-62332), a **Critical bug with no assignee**,
+and SPARK-58794, a reopened task. A dashboard showing 99.8% done reads as ready; the gate says
+NO-GO and names the one issue to look at.
+
+Limits, stated plainly: ASF projects schedule releases by vote and leave Jira release dates empty,
+so the release-date check fails in all 42 versions and no version can reach GO; several of the
+"next" versions are old placeholders nobody plans to ship. This shows the rules on real data at
+scale. It is not a claim about how the ASF releases software.
+
 ## Worked example: why the same demo now says NO-GO
 
 On **November 18, 2026**, we ran the prompt above in our QA Jira site with the installed

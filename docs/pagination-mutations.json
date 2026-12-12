@@ -1,0 +1,114 @@
+{
+  "tool": "mewt 4.0.0",
+  "source": "Marketplace production action at ca57c3e",
+  "source_sha256": "595a38aaaa4edfd0a6959230f3b0477f79564483eda10efe101ac6ab95f248ee",
+  "generated": 130,
+  "selected": 11,
+  "round1": {
+    "caught": 8,
+    "uncaught": 2,
+    "timeout": 1
+  },
+  "round2": [
+    {
+      "id": 73,
+      "line": 37,
+      "operator": "LOS",
+      "before": "&&",
+      "after": "||",
+      "status": "TestFail",
+      "assertion_failure": true
+    },
+    {
+      "id": 84,
+      "line": 37,
+      "operator": "COS",
+      "before": "<",
+      "after": "!=",
+      "status": "TestFail",
+      "assertion_failure": true
+    },
+    {
+      "id": 86,
+      "line": 37,
+      "operator": "COS",
+      "before": "<",
+      "after": "!==",
+      "status": "TestFail",
+      "assertion_failure": true
+    },
+    {
+      "id": 87,
+      "line": 37,
+      "operator": "COS",
+      "before": "<",
+      "after": "<=",
+      "status": "TestFail",
+      "assertion_failure": true
+    },
+    {
+      "id": 83,
+      "line": 37,
+      "operator": "COS",
+      "before": "<",
+      "after": "==",
+      "status": "TestFail",
+      "assertion_failure": true
+    },
+    {
+      "id": 85,
+      "line": 37,
+      "operator": "COS",
+      "before": "<",
+      "after": "===",
+      "status": "TestFail",
+      "assertion_failure": true
+    },
+    {
+      "id": 88,
+      "line": 37,
+      "operator": "COS",
+      "before": "<",
+      "after": ">",
+      "status": "TestFail",
+      "assertion_failure": true
+    },
+    {
+      "id": 89,
+      "line": 37,
+      "operator": "COS",
+      "before": "<",
+      "after": ">=",
+      "status": "TestFail",
+      "assertion_failure": true
+    },
+    {
+      "id": 20,
+      "line": 38,
+      "operator": "CR",
+      "before": "if (nextPageToken) {\n    throw new Error(`Release check incomplete: only ${issues.length} issues were read for version ID ${versionId}; more issues remain. No verdict or totals are available. Review the full version in Jira before deciding whether to release.`);\n  }",
+      "after": "/* if (nextPageToken) {\n    throw new Error(`Release check incomplete: only ${issues.length} issues were read for version ID ${versionId}; more issues remain. No verdict or totals are available. Review the full version in Jira before deciding whether to release.`);\n  } */",
+      "status": "TestFail",
+      "assertion_failure": true
+    },
+    {
+      "id": 35,
+      "line": 38,
+      "operator": "IF",
+      "before": "(nextPageToken)",
+      "after": "(false)",
+      "status": "TestFail",
+      "assertion_failure": true
+    },
+    {
+      "id": 44,
+      "line": 38,
+      "operator": "IT",
+      "before": "(nextPageToken)",
+      "after": "(true)",
+      "status": "TestFail",
+      "assertion_failure": true
+    }
+  ],
+  "limits": "Selected pagination loop and guard only, not all 130 generated candidates. Public demo action differs from Marketplace action."
+}

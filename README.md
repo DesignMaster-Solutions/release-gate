@@ -6,6 +6,9 @@ The agent never counts issues itself. The `check-release` action reads the versi
 from Jira and runs fixed rules; the model only explains the result and suggests the smallest next step.
 Same issue keys in, same verdict out.
 
+**December 11 reliability fix:** a release owner no longer gets a partial GO when
+Jira still has unread pages. [Before/after, six regression cases and mutation results](docs/incomplete-release-check.md).
+
 **On the Atlassian Marketplace** (free, approved November 13, 2026):
 https://marketplace.atlassian.com/apps/2098465123/release-gate-for-jira
 
@@ -258,15 +261,22 @@ On 22 November 2026 a read of versions for `SHOP` returned two names, both unrel
 ## When the read stops at 1000 issues
 
 [Install Release Gate for Jira](https://marketplace.atlassian.com/apps/2098465123/release-gate-for-jira).
-One version check reads at most 1000 issues. When the search still has another page, the answer adds one note. The number in that note is `1000`, with no comma.
+For a release owner, a green answer based on only part of the version can hide unfinished work.
+One version check reads pages until it reaches a 1000-issue budget. Since December 11, 2026, if another
+page remains, it returns an error **without a verdict or totals**. Previously the
+installed action could return a partial GO alongside a warning.
 
 **Input:** a version whose issue search still has a next page after 1000 issues.
 
-**Result:** `Only the first 1000 issues of a version were read: counts and the verdict may be incomplete.`
+**Result (example version ID 123):** `Release check incomplete: only 1000 issues were read for version ID 123; more issues remain. No verdict or totals are available. Review the full version in Jira before deciding whether to release.`
 
-The verdict and the counts use only those issues. Issues on the next page are not in the counts. Do not treat that verdict as a complete release audit.
+Exactly 1000 issues with no next page still receive the normal verdict. The same
+regression covers 999 issues, a hidden synthetic blocker at issue 1001, and a
+second-page HTTP failure. [Reproduction, public data and limits](docs/incomplete-release-check.md).
 
-An overview of unreleased versions uses the same note when any checked version stops at 1000 issues. A project with more than ten unreleased versions gets a different sentence, and that sentence names both numbers.
+An overview returns that error if any checked version is incomplete; it does not
+return a partial release table or summary. A project with more than ten unreleased
+versions still gets a separate note when all ten checked versions were read completely.
 
 **Input:** 11 unreleased versions, and you do not name one.
 
@@ -274,7 +284,9 @@ An overview of unreleased versions uses the same note when any checked version s
 
 The first number is how many were checked, at most 10. The second is how many unreleased, non-archived versions the project has. Name the version you want. Ten or fewer unreleased versions do not add this sentence.
 
-The production checks are `versionIssues` and `checkAllReleases` in source `9134e0d`. This was not a new Rovo chat.
+The checks are `versionIssues` and `checkAllReleases`. The production source and
+public demo each have the guard and regression tests. This is an action-level
+regression with stubbed Jira transport, not a new 1001-issue Rovo chat.
 
 ## When a failed check names its rule
 

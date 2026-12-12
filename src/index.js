@@ -39,6 +39,9 @@ async function versionIssues(versionId) {
     issues.push(...page.issues);
     nextPageToken = page.nextPageToken;
   } while (nextPageToken && issues.length < 1000); // shortcut: caps at 1000 issues, page further if a real release is bigger
+  if (nextPageToken) {
+    throw new Error(`Release check incomplete: only ${issues.length} issues were read for version ID ${versionId}; more issues remain. No verdict or totals are available. Review the full version in Jira before deciding whether to release.`);
+  }
   return issues;
 }
 

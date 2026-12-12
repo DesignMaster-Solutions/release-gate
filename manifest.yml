@@ -22,7 +22,8 @@ modules:
         smallest action that would turn it green, naming the issues. 4. One line
         with totals: open, done, days left.
 
-        If the result has an error, say what is missing and ask for it.
+        If the result has an error, repeat it without a verdict, counts, or a
+        release table. An incomplete read is not permission to ship.
 
         For check-all-releases answer with one table: version, release date,
         days left, verdict, failed checks; then the summary totals and which

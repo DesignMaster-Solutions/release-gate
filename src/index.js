@@ -13,14 +13,17 @@ async function jira(path, init) {
   return res.json();
 }
 
-// The asking user's calendar day decides "overdue"; without a readable zone the facts say UTC.
+// The asking user's calendar day decides "overdue". An unreadable profile falls back to UTC and says why,
+// so a UTC verdict is never mistaken for the user's own zone.
 async function userTimeZone() {
   try {
     const res = await api.asUser().requestJira(route`/rest/api/3/myself`);
-    const tz = res.ok ? (await res.json())?.timeZone : null;
-    return typeof tz === 'string' && tz ? tz : 'UTC';
-  } catch {
-    return 'UTC';
+    if (!res.ok) return { zone: 'UTC', note: `UTC fallback: profile time zone unreadable (Jira ${res.status})` };
+    const tz = (await res.json())?.timeZone;
+    if (typeof tz === 'string' && tz) return { zone: tz };
+    return { zone: 'UTC', note: 'UTC fallback: the Jira profile has no time zone' };
+  } catch (e) {
+    return { zone: 'UTC', note: `UTC fallback: profile time zone unreadable (${e.message})` };
   }
 }
 
@@ -61,8 +64,9 @@ export async function checkRelease(payload) {
   if (!projectKey) return { error: 'Ask the user for the Jira project key.' };
   try {
     const version = await findVersion(projectKey, payload.versionName);
-    const facts = releaseFacts(version, await versionIssues(version.id), new Date(Date.now()), await userTimeZone());
-    return { project: projectKey, ...facts };
+    const tz = await userTimeZone();
+    const facts = releaseFacts(version, await versionIssues(version.id), new Date(Date.now()), tz.zone);
+    return { project: projectKey, ...facts, ...(tz.note && { time_zone_note: tz.note }) };
   } catch (e) {
     return { error: e.message };
   }
@@ -80,7 +84,8 @@ export async function checkAllReleases(payload) {
     if (versions.length === 0) return { error: `${projectKey} has no unreleased version.` };
     const entries = [];
     for (const version of versions) entries.push({ version, issues: await versionIssues(version.id) });
-    return { project: projectKey, ...releasesOverview(entries, new Date(Date.now()), await userTimeZone()) };
+    const tz = await userTimeZone();
+    return { project: projectKey, ...releasesOverview(entries, new Date(Date.now()), tz.zone), ...(tz.note && { time_zone_note: tz.note }) };
   } catch (e) {
     return { error: e.message };
   }

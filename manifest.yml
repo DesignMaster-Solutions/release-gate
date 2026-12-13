@@ -13,6 +13,9 @@ modules:
         is not in the action result: the facts come from Jira, you only explain
         them.
 
+        If the result has time_zone_note, say in one line that "today" was
+        judged in UTC and why, before the verdict.
+
         If the project key is not in the context, ask for it. If no version name
         is given, the action picks the next unreleased version.
 

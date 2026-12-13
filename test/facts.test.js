@@ -71,3 +71,22 @@ test('a release due yesterday is overdue, not "due today"', () => {
   assert.equal(yesterday.verdict, 'NO-GO');
   assert.deepEqual(yesterday.checks.find((c) => c.id === 'not_overdue').evidence, ['A-9']);
 });
+
+test('release day lasts until midnight in the user time zone, not UTC', () => {
+  const release = (instant, tz) => releaseFacts({ name: '1.0', releaseDate: '2026-11-10' }, [issue('A-1', 'new')], instant, tz);
+  // 22:00 in São Paulo and 18:00 in Los Angeles on release day are 01:00/02:00 UTC the next day.
+  const sp = release(new Date('2026-11-11T01:00:00Z'), 'America/Sao_Paulo');
+  assert.equal(sp.days_left, 0);
+  assert.equal(sp.time_zone, 'America/Sao_Paulo');
+  assert.ok(sp.checks.find((c) => c.id === 'not_overdue').ok);
+  assert.equal(release(new Date('2026-11-11T02:00:00Z'), 'America/Los_Angeles').days_left, 0);
+  assert.equal(release(new Date('2026-11-11T03:00:00Z'), 'America/Sao_Paulo').days_left, -1);
+  // Tokyo is already on release day at 23:00 UTC the day before.
+  assert.equal(release(new Date('2026-11-09T23:00:00Z'), 'Asia/Tokyo').days_left, 0);
+});
+
+test('unknown time zone falls back to UTC and says so', () => {
+  const f = releaseFacts({ name: '1.0', releaseDate: '2026-11-10' }, [issue('A-1', 'new')], new Date('2026-11-11T01:00:00Z'), 'Mars/Olympus');
+  assert.equal(f.time_zone, 'UTC');
+  assert.equal(f.days_left, -1);
+});

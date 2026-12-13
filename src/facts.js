@@ -2,6 +2,20 @@
 
 const DAY = 86_400_000;
 
+// Today as a UTC-midnight timestamp of the user's calendar day; an unknown zone falls back to UTC (reported in time_zone).
+function localDay(now, timeZone) {
+  let zone = 'UTC';
+  let fmt;
+  try {
+    fmt = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
+    zone = timeZone;
+  } catch {
+    fmt = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' });
+  }
+  const [y, m, d] = fmt.format(now).split('-').map(Number);
+  return { zone, currentDay: Date.UTC(y, m - 1, d) };
+}
+
 function category(issue) {
   return issue.fields?.status?.statusCategory?.key ?? 'undefined'; // new | indeterminate | done
 }
@@ -14,15 +28,15 @@ function key(issue) {
  * @param {{name: string, releaseDate?: string, released?: boolean}} version
  * @param {Array<object>} issues Jira issues with fields: status, priority, issuetype, assignee, resolution, labels
  * @param {Date} now
+ * @param {string} timeZone IANA zone of the user asking; "today" is their calendar day
  */
-export function releaseFacts(version, issues, now = new Date()) {
+export function releaseFacts(version, issues, now = new Date(), timeZone = 'UTC') {
   const open = issues.filter((i) => category(i) !== 'done');
   const isBug = (i) => (i.fields?.issuetype?.name ?? '').toLowerCase() === 'bug';
   const isBlocker = (i) => ['highest', 'blocker', 'critical'].includes((i.fields?.priority?.name ?? '').toLowerCase());
   // Calendar days between two dates; ceil() against 23:59 called a release due yesterday "due today".
-  // shortcut: "today" is the UTC date, use the site timezone if teams far from UTC report a day of drift
   const releaseDate = version.releaseDate ? new Date(`${version.releaseDate}T00:00:00Z`) : null;
-  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const { zone, currentDay: today } = localDay(now, timeZone);
 
   const daysLeft = releaseDate ? Math.round((releaseDate - today) / DAY) : null;
 
@@ -72,6 +86,7 @@ export function releaseFacts(version, issues, now = new Date()) {
     released: Boolean(version.released),
     release_date: version.releaseDate ?? null,
     days_left: daysLeft,
+    time_zone: zone,
     total: issues.length,
     open: open.length,
     done: issues.length - open.length,
@@ -81,9 +96,9 @@ export function releaseFacts(version, issues, now = new Date()) {
 }
 
 /** Every unreleased version at once: nearest release date first, undated last, with verdict totals. */
-export function releasesOverview(entries, now = new Date()) {
+export function releasesOverview(entries, now = new Date(), timeZone = 'UTC') {
   const releases = entries
-    .map(({ version, issues }) => releaseFacts(version, issues, now))
+    .map(({ version, issues }) => releaseFacts(version, issues, now, timeZone))
     .sort((a, b) => (a.release_date ?? '9999').localeCompare(b.release_date ?? '9999'));
   const count = (v) => releases.filter((r) => r.verdict === v).length;
   return { releases, summary: { go: count('GO'), go_with_risks: count('GO WITH RISKS'), no_go: count('NO-GO') } };

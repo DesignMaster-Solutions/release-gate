@@ -13,6 +13,17 @@ async function jira(path, init) {
   return res.json();
 }
 
+// The asking user's calendar day decides "overdue"; without a readable zone the facts say UTC.
+async function userTimeZone() {
+  try {
+    const res = await api.asUser().requestJira(route`/rest/api/3/myself`);
+    const tz = res.ok ? (await res.json())?.timeZone : null;
+    return typeof tz === 'string' && tz ? tz : 'UTC';
+  } catch {
+    return 'UTC';
+  }
+}
+
 async function findVersion(projectKey, versionName) {
   const versions = await jira(route`/rest/api/3/project/${projectKey}/versions`);
   if (versionName) {
@@ -50,7 +61,7 @@ export async function checkRelease(payload) {
   if (!projectKey) return { error: 'Ask the user for the Jira project key.' };
   try {
     const version = await findVersion(projectKey, payload.versionName);
-    const facts = releaseFacts(version, await versionIssues(version.id));
+    const facts = releaseFacts(version, await versionIssues(version.id), new Date(Date.now()), await userTimeZone());
     return { project: projectKey, ...facts };
   } catch (e) {
     return { error: e.message };
@@ -69,7 +80,7 @@ export async function checkAllReleases(payload) {
     if (versions.length === 0) return { error: `${projectKey} has no unreleased version.` };
     const entries = [];
     for (const version of versions) entries.push({ version, issues: await versionIssues(version.id) });
-    return { project: projectKey, ...releasesOverview(entries) };
+    return { project: projectKey, ...releasesOverview(entries, new Date(Date.now()), await userTimeZone()) };
   } catch (e) {
     return { error: e.message };
   }

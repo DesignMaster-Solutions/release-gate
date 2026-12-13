@@ -9,6 +9,12 @@ Same issue keys in, same verdict out.
 **December 11 reliability fix:** a release owner no longer gets a partial GO when
 Jira still has unread pages. [Before/after, six regression cases and mutation results](docs/incomplete-release-check.md).
 
+**December 13 date fix:** a release manager in São Paulo checking at 22:00 on release day, or one in
+San Francisco at 17:00, was told the release was already overdue (NO-GO), because "today" was the UTC
+date. "Today" is now the calendar day of the Jira user who asks (their Jira profile time zone, read with
+`read:jira-user`); the result carries `time_zone`, and an unreadable zone falls back to UTC and says so.
+Before the fix, the regression test for both cases failed; after, 18/18 tests pass.
+
 **On the Atlassian Marketplace** (free, approved November 13, 2026):
 https://marketplace.atlassian.com/apps/2098465123/release-gate-for-jira
 
@@ -126,7 +132,7 @@ The public listing highlight "Every upcoming release in one table" shows the SHO
 | 1.1 | 26 October 2026 | -26 | NO-GO | `no_open_blockers` SHOP-5; `no_open_bugs` SHOP-5; `open_work_has_owner` SHOP-5; `not_overdue` SHOP-6, SHOP-5 |
 | 1.0 | 12 November 2026 | -9 | NO-GO | `no_open_bugs` SHOP-3; `open_work_has_owner` SHOP-4; `not_overdue` SHOP-4, SHOP-3 |
 
-Version 1.0 omits `no_open_blockers` because SHOP-3 is Medium. Version 1.1 lists it because SHOP-5 is Highest and still open. Passed checks stay off the table. Days left are UTC calendar days.
+Version 1.0 omits `no_open_blockers` because SHOP-3 is Medium. Version 1.1 lists it because SHOP-5 is Highest and still open. Passed checks stay off the table. Days left were UTC calendar days in these runs; since December 13 they use the time zone of the user asking.
 
 This called `releasesOverview` with the live Jira payload, in source commit `9134e0d`. A new Rovo chat was not opened. Production received that build on 21 November 2026 at 01:48 (Forge job `64cfed92056f`). The public listing version is still 2.0.0.
 

@@ -50,6 +50,9 @@ function App() {
         Same fixed rules the Release Gate Rovo agent uses: open blockers or an overdue date mean NO-GO.
         Ask the agent in Rovo for the smallest step that turns a check green.
       </Text>
+      {[result.note, result.time_zone_note].filter(Boolean).map((n) => (
+        <SectionMessage key={n} appearance="warning"><Text>{n}</Text></SectionMessage>
+      ))}
       <DynamicTable caption="Unreleased versions, nearest release date first" head={HEAD} rows={rows} />
     </Stack>
   );

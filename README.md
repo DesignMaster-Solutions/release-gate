@@ -15,6 +15,11 @@ date. "Today" is now the calendar day of the Jira user who asks (their Jira prof
 `read:jira-user`); the result carries `time_zone`, and an unreadable zone falls back to UTC and says so.
 Before the fix, the regression test for both cases failed; after, 18/18 tests pass.
 
+**December 19 fix:** a version with no issues came back as a green **GO** in this app; it now fails `has_issues`
+and reads **GO WITH RISKS**, the same rule the Marketplace app already had. A project with more than ten unreleased
+versions is told how many were checked, in Rovo and on the project page. Both cases are in
+`test/empty-and-omitted.test.js` and failed before the fix.
+
 **On the Atlassian Marketplace** (free, approved November 13, 2026):
 https://marketplace.atlassian.com/apps/2098465123/release-gate-for-jira
 

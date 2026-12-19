@@ -5,6 +5,7 @@ const LABEL = {
   no_open_bugs: 'Open bugs',
   open_work_has_owner: 'Unowned work',
   done_has_resolution: 'Done without resolution',
+  has_issues: 'No issues in this version',
   has_release_date: 'No release date',
   not_overdue: 'Overdue',
 };

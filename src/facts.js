@@ -66,6 +66,12 @@ export function releaseFacts(version, issues, now = new Date(), timeZone = 'UTC'
       rule: 'Issues in a Done status carry a resolution (otherwise reports count them as open).',
     },
     {
+      id: 'has_issues',
+      ok: issues.length > 0,
+      evidence: [],
+      rule: 'The version has issues (an empty version has nothing to verify, so it cannot be a green GO).',
+    },
+    {
       id: 'has_release_date',
       ok: Boolean(releaseDate),
       evidence: [],

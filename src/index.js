@@ -72,20 +72,22 @@ export async function checkRelease(payload) {
   }
 }
 
-// shortcut: first 10 unreleased versions by date; a project with more gets the nearest 10
+// Bound Forge work to ten versions and disclose any omitted versions.
 export async function checkAllReleases(payload) {
   const projectKey = (payload.projectKey ?? payload.context?.jira?.projectKey ?? '').toUpperCase();
   if (!projectKey) return { error: 'Ask the user for the Jira project key.' };
   try {
-    const versions = (await jira(route`/rest/api/3/project/${projectKey}/versions`))
+    const eligible = (await jira(route`/rest/api/3/project/${projectKey}/versions`))
       .filter((v) => !v.released && !v.archived)
-      .sort((a, b) => (a.releaseDate ?? '9999').localeCompare(b.releaseDate ?? '9999'))
-      .slice(0, 10);
+      .sort((a, b) => (a.releaseDate ?? '9999').localeCompare(b.releaseDate ?? '9999'));
+    const versions = eligible.slice(0, 10);
     if (versions.length === 0) return { error: `${projectKey} has no unreleased version.` };
     const entries = [];
     for (const version of versions) entries.push({ version, issues: await versionIssues(version.id) });
+    const note = eligible.length > versions.length
+      && `Only ${versions.length} of ${eligible.length} unreleased versions were checked; summary totals cover these versions only. Ask for a specific version name to check an omitted release.`;
     const tz = await userTimeZone();
-    return { project: projectKey, ...releasesOverview(entries, new Date(Date.now()), tz.zone), ...(tz.note && { time_zone_note: tz.note }) };
+    return { project: projectKey, ...releasesOverview(entries, new Date(Date.now()), tz.zone), ...(note && { note }), ...(tz.note && { time_zone_note: tz.note }) };
   } catch (e) {
     return { error: e.message };
   }

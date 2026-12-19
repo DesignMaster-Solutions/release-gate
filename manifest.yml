@@ -16,6 +16,9 @@ modules:
         If the result has time_zone_note, say in one line that "today" was
         judged in UTC and why, before the verdict.
 
+        If the result has note, repeat it before the table: some releases were
+        not checked.
+
         If the project key is not in the context, ask for it. If no version name
         is given, the action picks the next unreleased version.
 
